@@ -1,0 +1,24 @@
+*{box-sizing:border-box} :root{color-scheme:dark;font-family:Inter,Arial,sans-serif;background:#09090d;color:#f4f2f6}
+body{margin:0;min-width:320px;min-height:100vh;background-color:#09090d;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:28px 28px}
+.page{width:min(760px,100%);margin:auto;padding:20px 22px}
+.top{display:flex;justify-content:space-between;gap:8px;color:#aaa8b8;font-size:8px}.top span{padding:6px 10px;border:1px solid #292936;border-radius:20px;background:#171720}.top b{padding:3px 7px;background:#f4f2f7;color:#111;border-radius:15px}
+h1{font-size:clamp(28px,5vw,40px);font-weight:450;letter-spacing:-.045em;margin:18px 0;color:#eae8f0}h1 em{font-style:normal;color:#a9a0ff}
+.window{border:1px solid #373543;border-radius:6px;overflow:hidden;background:#050506}
+.bar{height:28px;display:flex;align-items:center;gap:12px;padding:0 10px;background:#17161f;color:#858194;font:7px monospace;border-bottom:1px solid #393644}.lights{color:#f06460}.lights i{color:#eec44e;font-style:normal}.lights u{color:#50c979;text-decoration:none}.bar button{margin-left:auto;border:1px solid #393449;background:#211d30;color:#b8aaff;border-radius:4px;padding:3px 7px;font-size:7px;cursor:pointer}
+.stage{height:280px;display:grid;place-items:center;position:relative;background:#000;overflow:hidden}
+.loading{width:min(180px,70%);display:flex;align-items:center;flex-direction:column;transition:opacity .5s,transform .5s}
+.tiles{position:relative;width:40px;height:40px;margin-bottom:12px;animation:spin 3s linear infinite}
+.tiles i{position:absolute;width:13px;height:13px;background:#fff;border-radius:4px;animation:morph 1.2s ease-in-out infinite alternate}.tiles i:nth-child(1){left:4px;top:4px}.tiles i:nth-child(2){right:4px;top:4px;background:#f05b2d;animation-delay:.15s}.tiles i:nth-child(3){left:4px;bottom:4px;animation-delay:.3s}.tiles i:nth-child(4){right:4px;bottom:4px;animation-delay:.45s}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes morph{50%{border-radius:50%;transform:scale(1.12) rotate(45deg)}}
+.number{display:flex;align-items:flex-start;gap:2px;line-height:1}.number strong{font-size:40px;font-weight:500;letter-spacing:-.06em;font-variant-numeric:tabular-nums}.number small{color:#f05b2d;font-size:12px;margin-top:5px}
+.line{height:2px;width:100%;margin-top:12px;background:#28252d}.line span{display:block;width:0;height:100%;background:#f05b2d;box-shadow:0 0 8px #f05b2d}
+.status{width:100%;display:flex;justify-content:space-between;margin-top:7px;color:#77717e;font:5px monospace;letter-spacing:.14em}.status b{color:#e56a43}
+.end-screen{position:absolute;inset:0;background:#fff;color:#09090d;display:grid;place-items:center;font-size:42px;font-weight:750;opacity:0;transform:scale(.98);transition:.35s}
+.stage.done .loading{opacity:0;transform:scale(.88)}.stage.done .end-screen{opacity:1;transform:scale(1)}
+.editor{margin-top:15px;border:1px solid #373543;border-radius:6px;background:#11111a;overflow:hidden}
+.editor nav{height:30px;display:flex;align-items:stretch;gap:3px;background:#171620;border-bottom:1px solid #302e3b;padding:0 8px}.editor nav button{border:0;border-bottom:2px solid transparent;background:none;color:#aaa6b5;font:7px monospace;padding:0 8px;cursor:pointer}.editor nav button.selected{border-bottom-color:#a28cff;color:#eee}.editor nav span{margin:auto 0 auto auto;color:#777;font:8px monospace}
+pre{margin:0;min-height:120px;padding:10px 13px;color:#d0ccda;font:clamp(7px,1.1vw,9px)/1.75 monospace;white-space:pre;overflow:auto}
+.comment{width:max-content;max-width:100%;margin:13px auto 17px;padding:6px 11px;border:1px solid #302e3d;border-radius:20px;background:#171620;color:#a9a5b5;font-size:7px}.comment b{color:#ded8ec}
+footer{display:flex;justify-content:space-between;align-items:center;color:#e6e3ed;font-size:10px}footer small{display:block;color:#777383;font-size:6px;margin-top:3px}footer aside{color:#aaa5b5;font-size:8px}
+@media(max-width:520px){.page{padding:15px 12px}.stage{height:250px}.top{font-size:6px}.top span{padding:5px 6px}.editor nav button{font-size:6px;padding:0 4px}pre{font-size:7px}footer aside{font-size:7px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
